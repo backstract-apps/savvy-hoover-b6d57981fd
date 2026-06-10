@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: savvy-hoover-b6d57981fd-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-1-backstractelb-31e214-coll-e9a0bdecdd6148f3aa631b4473375726/ # e.g. /infallible-naveen-... savvy-hoover-b6d57981fd/
+  scaleTargetRef:
+    name: savvy-hoover-b6d57981fd-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: savvy-hoover-b6d57981fd-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
